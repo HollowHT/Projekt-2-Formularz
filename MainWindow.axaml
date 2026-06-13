@@ -1,0 +1,164 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        d:DesignWidth="500"
+        d:DesignHeight="700"
+        x:Class="PlsWork2.MainWindow"
+        Title="PW_Lab9"
+        Background="#121212">
+
+    
+    <Window.Styles>
+
+        
+        <Style Selector="TextBlock">
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+      
+        <Style Selector="TextBox">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#2A2A2A"/>
+            <Setter Property="BorderBrush" Value="#444"/>
+        </Style>
+
+    </Window.Styles>
+
+    <ScrollViewer>
+
+        <StackPanel Margin="20" Spacing="12">
+
+          
+            <Border Padding="15"
+                    CornerRadius="12"
+                    Background="#1E1E1E"
+                    BorderBrush="#333"
+                    BorderThickness="1">
+
+                <StackPanel Spacing="8">
+
+                    <TextBlock FontSize="18"
+                               FontWeight="Bold"
+                               Text="Wniosek studencki"/>
+
+                    <TextBlock>Numer albumu</TextBlock>
+                    <TextBox x:Name="Field1" Height="30"/>
+
+                    <TextBlock>Nazwisko i imię</TextBlock>
+                    <TextBox x:Name="Field2" Height="30"/>
+
+                    <TextBlock>Semestr, rok</TextBlock>
+                    <TextBox x:Name="Field3" Height="30"/>
+
+                    <TextBlock>Kierunek i stopień</TextBlock>
+                    <TextBox x:Name="Field4" Height="30"/>
+
+                    <TextBlock>Poznań, dnia</TextBlock>
+                    <TextBox x:Name="Field5" Height="30"/>
+
+                    <TextBlock>Przedmiot</TextBlock>
+                    <TextBox x:Name="Field6" Height="30"/>
+
+                    <TextBlock>Punkty</TextBlock>
+                    <TextBox x:Name="Field7" Height="30"/>
+
+                    <TextBlock>Prowadzący</TextBlock>
+                    <TextBox x:Name="Field8" Height="30"/>
+
+                    <TextBlock>Uzasadnienie</TextBlock>
+                    <TextBox x:Name="Field9"
+                             Height="60"
+                             AcceptsReturn="True"
+                             TextWrapping="Wrap"/>
+
+                    <TextBlock>Podpis studenta</TextBlock>
+                    <TextBox x:Name="Field10" Height="30"/>
+
+                </StackPanel>
+            </Border>
+
+          
+            <Border Padding="15"
+                    CornerRadius="12"
+                    Background="#1E1E1E"
+                    BorderBrush="#333"
+                    BorderThickness="1">
+
+                <StackPanel Spacing="8">
+
+                    <TextBlock FontSize="16"
+                               FontWeight="Bold"
+                               Text="Skład komisji"/>
+
+                    <TextBox x:Name="Field11" Height="30"/>
+                    <TextBox x:Name="Field12" Height="30"/>
+                    <TextBox x:Name="Field13" Height="30"/>
+
+                    <TextBlock>Poznań, data</TextBlock>
+                    <TextBox x:Name="Field14" Height="30"/>
+
+                    <TextBlock>Podpis</TextBlock>
+                    <TextBox x:Name="Field15" Height="30"/>
+
+                </StackPanel>
+            </Border>
+
+          
+            <Button x:Name="ButtonSendClick"
+                    Click="SendQuery"
+                    Height="40"
+                    Background="#2D7DFF"
+                    Foreground="White"
+                    FontWeight="Bold">
+                Zapisz do bazy
+            </Button>
+
+            
+            <Border Padding="15"
+                    CornerRadius="12"
+                    Background="#1E1E1E"
+                    BorderBrush="#333"
+                    BorderThickness="1">
+
+                <StackPanel Spacing="10">
+
+                    <TextBlock FontWeight="Bold"
+                               Text="Zapisane rekordy"/>
+
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+
+                        <ComboBox x:Name="RecordSelector"
+                                  Width="250"
+                                  Height="30"/>
+
+                        
+                        <Button Click="LoadQuery"
+                                Height="30"
+                                Background="#19DFBB"
+                                Foreground="White">
+                            Wczytaj
+                        </Button>
+
+                        
+                        <Button Click="DeleteRecord"
+                                Height="30"
+                                Background="#FF4C4C"
+                                Foreground="White">
+                            Usuń
+                        </Button>
+
+                    </StackPanel>
+
+                    <TextBlock x:Name="NumberOfRecords"
+                               FontWeight="Bold"/>
+
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+
+    </ScrollViewer>
+
+</Window>
